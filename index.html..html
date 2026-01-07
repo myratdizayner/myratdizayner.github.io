@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио Разработчика | Ваше Имя</title>
+    <style>
+        /* Общие стили */
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 960px;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            flex-grow: 1;
+        }
+
+        /* Шапка */
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        header p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Секции */
+        section {
+            padding: 40px 0;
+            border-bottom: 1px solid #eee;
+        }
+        section:last-of-type {
+            border-bottom: none;
+        }
+        h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #27ae60;
+            margin: 10px auto 0;
+        }
+
+        /* Навыки */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .skill-item {
+            background: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .skill-item:hover {
+            background: #dee2e6;
+            transform: translateY(-5px);
+        }
+        .skill-item i {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .skill-item h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        /* Проекты */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .project-card-content {
+            padding: 20px;
+        }
+        .project-card-content h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 1.4rem;
+        }
+        .project-card-content p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+        .project-link {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+        .project-link:hover {
+            background: #2ecc71;
+        }
+
+        /* Контакты */
+        .contact-info p {
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        .contact-info a {
+            color: #27ae60;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .contact-info a:hover {
+            color: #2ecc71;
+            text-decoration: underline;
+        }
+        .social-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            font-size: 2rem;
+            color: #2c3e50;
+            transition: color 0.3s ease;
+        }
+        .social-links a:hover {
+            color: #27ae60;
+        }
+
+        /* Футер */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            .container {
+                padding: 15px;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://via.placeholder.com/150/505050/FFFFFF?text=Ваше+Фото" alt="Ваше Фото" class="profile-img">
+    <h1>Ваше Имя и Фамилия</h1>
+    <p>Профессиональный веб-разработчик | Туркменистан</p>
+</header>
+
+<div class="container">
+    <section id="about">
+        <h2>Обо мне</h2>
+        <p>Я веб-разработчик с опытом создания эффективных и современных сайтов. Моя цель — создавать быстрые, адаптивные и удобные в использовании веб-решения, которые помогают бизнесу расти. Я внимателен к деталям и постоянно стремлюсь к изучению новых технологий, чтобы предлагать лучшие решения для клиентов в Туркменистане и за его пределами.</p>
+    </section>
+
+    <section id="skills">
+        <h2>Навыки</h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <img src="https://via.placeholder.com/50/FF5733/FFFFFF?text=HTML" alt="HTML Icon">
+                <h3>HTML5</h3>
+            </div>
+            <div class="skill-item">
+                <img src="https://via.placeholder.com/50/3366FF/FFFFFF?text=CSS" alt="CSS Icon">
+                <h3>CSS3</h3>
+            </div>
+            <div class="skill-item">
+                <img src="https://via.placeholder.com/50/FFC300/FFFFFF?text=JS" alt="JavaScript Icon">
+                <h3>JavaScript</h3>
+            </div>
+            <div class="skill-item">
+                <img src="https://via.placeholder.com/50/8E44AD/FFFFFF?text=RESP" alt="Responsive Design Icon">
+                <h3>Адаптивный дизайн</h3>
+            </div>
+            <div class="skill-item">
+                <img src="https://via.placeholder.com/50/2ECC71/FFFFFF?text=GIT" alt="Git Icon">
+                <h3>Git/GitHub</h3>
+            </div>
+            <div class="skill-item">
+                <img src="https://via.placeholder.com/50/1ABC9C/FFFFFF?text=SEO" alt="SEO Optimization Icon">
+                <h3>SEO-оптимизация</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2>Мои работы</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x200/4CAF50/FFFFFF?text=Проект+1" alt="Описание проекта 1">
+                <div class="project-card-content">
+                    <h3>Корпоративный сайт для компании X</h3>
+                    <p>Разработка полного цикла: от дизайна до запуска. Оптимизирован для быстрой загрузки и адаптивен под любые устройства.</p>
+                    <a href="https://example.com/project1" class="project-link" target="_blank">Посмотреть проект</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x200/2196F3/FFFFFF?text=Проект+2" alt="Описание проекта 2">
+                <div class="project-card-content">
+                    <h3>Интернет-магазин электроники</h3>
+                    <p>Создание удобного пользовательского интерфейса, интеграция платежных систем и каталога товаров.</p>
+                    <a href="https://example.com/project2" class="project-link" target="_blank">Посмотреть проект</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x200/FFC107/FFFFFF?text=Проект+3" alt="Описание проекта 3">
+                <div class="project-card-content">
+                    <h3>Портфолио фотографа</h3>
+                    <p>Элегантный и минималистичный дизайн для демонстрации фоторабот, быстрая загрузка изображений.</p>
+                    <a href="https://example.com/project3" class="project-link" target="_blank">Посмотреть проект</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Контакты</h2>
+        <div class="contact-info">
+            <p>Готов к новым проектам и сотрудничеству. Свяжитесь со мной для обсуждения ваших идей:</p>
+            <p>Email: <a href="mailto:vash-email@example.com"><strong>vash-email@example.com</strong></a></p>
+            <p>Телефон: <a href="tel:+993XXXXXXXXX">+993 (XXX) XXX-XX-XX</a></p>
+            <div class="social-links">
+                <a href="https://imo.im/" target="_blank">IMO</a> |
+                <a href="https://t.me/" target="_blank">Telegram</a> |
+                <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2024 Ваше Имя. Все права защищены.</p>
+</footer>
+
+</body>
+</html>
